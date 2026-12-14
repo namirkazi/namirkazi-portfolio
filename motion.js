@@ -123,7 +123,7 @@
     root.addEventListener('pointerleave', () => cursor.classList.remove('on'));
     const follow = () => {
       cx += (tx - cx) * .2; cy += (ty - cy) * .2;
-      cursor.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+      cursor.style.translate = `${cx}px ${cy}px`;
       requestAnimationFrame(follow);
     };
     follow();
@@ -144,8 +144,9 @@
     $$('.button').forEach(el => {
       el.addEventListener('pointermove', e => {
         const r = el.getBoundingClientRect();
-        el.style.setProperty('--mx', `${(e.clientX - r.left - r.width / 2) * .22}px`);
-        el.style.setProperty('--my', `${(e.clientY - r.top - r.height / 2) * .35}px`);
+        const [ox = 0, oy = 0] = getComputedStyle(el).translate.split(' ').map(v => parseFloat(v) || 0);
+        el.style.setProperty('--mx', `${(e.clientX - (r.left - ox) - r.width / 2) * .12}px`);
+        el.style.setProperty('--my', `${(e.clientY - (r.top - oy) - r.height / 2) * .18}px`);
       });
       el.addEventListener('pointerleave', () => { el.style.removeProperty('--mx'); el.style.removeProperty('--my'); });
     });
